@@ -94,3 +94,14 @@ The agent operates as a structured workflow (a graph) where data flows between s
 *   **`workflow = StateGraph(AgentState)`**: Initializes the graph.
 *   **`workflow.add_node(...)`**: Registers the python functions as nodes.
 *   **`workflow.add_edge(...)`**: Defines the flow (e.g., `reader` -> `bug_finder`).
+
+### Understanding the Graph Code
+
+ The `workflow` definition in `main.py` is the "blueprint" of the agent. Here is how it works:
+
+ 1.  **`workflow = StateGraph(AgentState)`**: Creates the graph and binds it to `AgentState`, ensuring all nodes share the same memory structure.
+ 2.  **`workflow.add_node(...)`**: Registers Python functions (like `read_code`) as official nodes in the graph.
+ 3.  **`workflow.set_entry_point("reader")`**: Tells the agent to start execution at the `reader` node.
+ 4.  **`workflow.add_edge("reader", ...)`**: Defines the traffic flow.
+     *   **Parallel Execution**: We draw edges from `reader` to both `bug_finder` and `doc_gen`, causing them to run at the same time.
+ 5.  **`workflow.add_edge(..., END)`**: Marks the completion of a branch. When the flow hits `END`, that part of the job is done.
